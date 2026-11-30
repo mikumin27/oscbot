@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.7
-FROM alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f AS danser
+FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS danser
 ADD --checksum=sha256:b3aa87e9cd2b8697d643c4834dd9b671682cb9800843733122e4dce1ad3794d0 \
     https://github.com/Wieku/danser-go/releases/download/0.12.1/danser-0.12.1-linux.zip /danser.zip
 RUN mkdir /danser && unzip -q /danser.zip -d /danser \
@@ -7,7 +7,7 @@ RUN mkdir /danser && unzip -q /danser.zip -d /danser \
 
 # No CUDA userspace needed: danser renders through EGL and ffmpeg encodes with
 # NVENC, both from the driver libraries the NVIDIA container toolkit injects.
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS final
+FROM ubuntu:26.04@sha256:d66b366dac61b575bee2aef07e9c26e8070096fbe84a3d4d3eb0da069b5d76db AS final
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
