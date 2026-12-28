@@ -24,7 +24,7 @@ zip = { version = "9.9.0", default-features = false, features = ["deflate"] }
 google-youtube3 = "7.0.0"
 tracing = "0.1.44"
 tracing-subscriber = { version = "0.3.23", features = ["env-filter", "fmt"] }
-quick-xml = "0.42.0"
+quick-xml = "0.43.0"
 anyhow = "1.0.105"
 sea-orm = { version = "2.0.4", features = ["sqlx-sqlite", "runtime-tokio-rustls", "macros"] }
 rustls = { version = "0.23", features = ["ring"] }
